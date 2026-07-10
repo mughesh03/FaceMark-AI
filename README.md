@@ -6,9 +6,12 @@ Everything runs **in your browser** — the webcam feed, MTCNN face detection,
 face descriptors, matching, and the attendance log. No servers, no uploads,
 no privacy concerns.
 
+**Live demo:** [https://facemark-theta.vercel.app/](https://facemark-theta.vercel.app/)
+
 ![tech](https://img.shields.io/badge/MTCNN-face--api.js-8b5cf6)
 ![lang](https://img.shields.io/badge/HTML%20%2F%20CSS%20%2F%20JS-vanilla-06b6d4)
 ![storage](https://img.shields.io/badge/storage-localStorage-10b981)
+![live](https://img.shields.io/badge/live-Vercel-000000?logo=vercel&logoColor=white)
 
 ---
 
@@ -35,6 +38,21 @@ no privacy concerns.
 
 ---
 
+## 🌐 Live demo
+
+Open the deployed app in Chrome or Edge:
+
+**[https://facemark-theta.vercel.app/](https://facemark-theta.vercel.app/)**
+
+1. Wait for the navbar to show **Models ready** (green dot).
+2. Click **Train Your Image**, enter your name, and capture 30 face samples.
+3. Click **Live Attendance**, start the camera, and get recognized automatically.
+
+> Camera access requires HTTPS. The Vercel deployment is served over HTTPS, so
+> webcam access works out of the box.
+
+---
+
 ## 📁 Project structure
 
 ```
@@ -49,7 +67,7 @@ facedectection-main/
 
 ---
 
-## 🚀 Running the app (Windows / PowerShell)
+## 🚀 Run locally
 
 Browsers block camera access and model file loading when a page is opened
 directly from disk (`file://`). Serve the folder over a local web server —
@@ -130,6 +148,7 @@ Edit `CONFIG` at the top of `script.js`:
   detector + FaceLandmark68 + FaceRecognitionNet (128-D descriptors).
 - **Web APIs** — `getUserMedia` (camera), `Canvas 2D` (overlay), Web Speech
   API (voice greeting), `localStorage` (persistence).
+- **[Vercel](https://vercel.com/)** — static hosting for the live demo.
 
 ---
 
@@ -137,12 +156,13 @@ Edit `CONFIG` at the top of `script.js`:
 
 | Symptom                                 | Fix                                                              |
 | --------------------------------------- | ---------------------------------------------------------------- |
-| "Models ready" never turns green        | You're opening via `file://`. Serve over `http://localhost`.     |
+| "Models ready" never turns green        | You're opening via `file://`. Serve over `http://localhost` or use the [live demo](https://facemark-theta.vercel.app/). |
 | Camera won't open                       | Grant camera permission in the browser's address-bar padlock.    |
 | MTCNN never detects a face              | Increase lighting; lower `MTCNN_OPTS.minFaceSize` to `80`.       |
 | Recognition confuses two people         | Lower `RECOGNITION_THRESHOLD` to `0.45`.                         |
 | Recognition rejects the real user       | Raise `RECOGNITION_THRESHOLD` to `0.55` or retrain with more samples. |
 | Voice not speaking                      | Toggle *Voice greeting* on; some browsers need one user click first. |
+| Overlay text appears reversed           | Fixed in the latest version — refresh the page to get the update. |
 
 ---
 
